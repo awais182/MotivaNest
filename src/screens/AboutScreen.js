@@ -1,5 +1,6 @@
 import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { ScrollView, Text, View } from '../components/ThemedNative';
 import ScreenIntro from '../components/ScreenIntro';
 import colors from '../constants/colors';
 
@@ -20,14 +21,29 @@ export default function AboutScreen() {
         <Text style={styles.storyTitle}>Why we made it</Text>
         <Text style={styles.storyText}>
           Some days call for a big push. Most days, a small reminder is enough.
-          MotivaNest brings together encouraging quotes and simple life tips so
-          you can find one when you need it.
+          MotivaNest brings together quotes, practical little tips, and a quiet
+          place to collect words you want to remember.
         </Text>
       </View>
-      <Text style={styles.detailHeading}>The simple things</Text>
-      <Detail label="Made for" value="A little encouragement, every day" />
-      <Detail label="Internet" value="Not needed" />
-      <Detail label="Your information" value="Not collected" />
+      <Text style={styles.detailHeading}>A few things you can do</Text>
+      <Detail label="Start your day" value="Read a fresh daily quote and tip" />
+      <Detail label="Find a focus" value="Browse five motivation categories" />
+      <Detail
+        label="Keep a thought"
+        value="Save favorites until you close the app"
+      />
+      <Detail
+        label="Find it quickly"
+        value="Search quotes and tips on your device"
+      />
+      <View style={styles.privacyNote}>
+        <Text style={styles.privacyTitle}>Simple by choice</Text>
+        <Text style={styles.privacyCopy}>
+          Made for useful words without accounts, ads, or trackers. Your rating
+          and saved quotes stay in memory while the app is open. Theme and text
+          size choices are saved only on this device.
+        </Text>
+      </View>
       <Text style={styles.version}>Version 1.0.0</Text>
     </ScrollView>
   );
@@ -82,6 +98,19 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     textAlign: 'right',
+  },
+  privacyNote: {
+    padding: 16,
+    borderRadius: 14,
+    backgroundColor: '#E8EFE8',
+    marginTop: 23,
+  },
+  privacyTitle: { color: colors.mint, fontSize: 14, fontWeight: '700' },
+  privacyCopy: {
+    color: colors.text,
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
   },
   version: {
     color: colors.muted,

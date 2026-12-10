@@ -1,8 +1,14 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Pressable, Text, View } from './ThemedNative';
 import colors from '../constants/colors';
 
-export default function CategoryCard({ category, selected, onPress }) {
+export default function CategoryCard({
+  category,
+  selected,
+  quoteCount,
+  onPress,
+}) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -20,6 +26,9 @@ export default function CategoryCard({ category, selected, onPress }) {
         <Text style={styles.name}>{category.name}</Text>
         <Text style={styles.description}>{category.description}</Text>
       </View>
+      {quoteCount ? (
+        <Text style={styles.count}>{quoteCount} quotes</Text>
+      ) : null}
       <Text style={styles.arrow}>›</Text>
     </Pressable>
   );
@@ -42,6 +51,7 @@ const styles = StyleSheet.create({
   copy: { flex: 1 },
   name: { color: colors.text, fontSize: 15, fontWeight: '700' },
   description: { color: colors.muted, fontSize: 12, marginTop: 4 },
+  count: { color: colors.muted, fontSize: 11, fontWeight: '600' },
   arrow: { color: colors.muted, fontSize: 25, marginLeft: 8 },
   pressed: { opacity: 0.72 },
 });

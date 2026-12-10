@@ -1,8 +1,9 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
+import { Pressable, Text, View } from './ThemedNative';
 import colors from '../constants/colors';
 
-export default function Header() {
+export default function Header({ onOpenSettings }) {
   return (
     <View style={styles.header}>
       <View style={styles.brand}>
@@ -12,7 +13,18 @@ export default function Header() {
           <Text style={styles.tagline}>Daily Motivation & Life Tips</Text>
         </View>
       </View>
-      <Text style={styles.offline}>OFFLINE</Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Settings"
+        onPress={onOpenSettings}
+        hitSlop={8}
+        style={({ pressed }) => [
+          styles.settingsButton,
+          pressed && styles.pressed,
+        ]}
+      >
+        <Text style={styles.settingsIcon}>⚙</Text>
+      </Pressable>
     </View>
   );
 }
@@ -30,10 +42,14 @@ const styles = StyleSheet.create({
   logo: { width: 42, height: 42, borderRadius: 12 },
   name: { color: colors.text, fontSize: 15, fontWeight: '700' },
   tagline: { color: colors.muted, fontSize: 10, marginTop: 2 },
-  offline: {
-    color: colors.mint,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.5,
+  settingsButton: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    backgroundColor: colors.surface,
   },
+  settingsIcon: { color: colors.muted, fontSize: 19 },
+  pressed: { opacity: 0.7 },
 });

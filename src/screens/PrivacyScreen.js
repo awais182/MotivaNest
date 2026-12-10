@@ -1,24 +1,37 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ScrollView, Text, View } from '../components/ThemedNative';
 import ScreenIntro from '../components/ScreenIntro';
 import colors from '../constants/colors';
 
 const sections = [
   {
-    title: 'What we collect',
-    body: 'Nothing. MotivaNest does not ask for your name, account, contact details, location, or other personal information.',
+    title: 'Information we collect',
+    body: 'None. MotivaNest does not ask for your name, account, contact details, location, or other personal information.',
   },
   {
     title: 'How the app works',
-    body: 'Quotes, categories, and tips are included in the app. It works offline and does not send information to a server.',
+    body: 'Quotes, categories, and tips are included in the app. Search also checks only this bundled content on your device. The app does not connect to a server.',
   },
   {
-    title: 'Permissions and storage',
-    body: 'The app does not request device permissions. Your selected category, random quote, and rating stay in temporary app memory and are cleared when the app closes. Nothing is written to an account or cloud service.',
+    title: 'Favorites, ratings, and storage',
+    body: 'Saved quotes, your selected category, and your rating stay in temporary app memory. They are cleared when the app closes; they are not written to a file, account, or cloud service.',
   },
   {
-    title: 'Advertising and third parties',
-    body: 'There are no ads, analytics, tracking, social sign-in, or external content services in MotivaNest.',
+    title: 'Appearance settings',
+    body: 'Your selected theme, text size, quote-card spacing, and daily-tip display preference are saved only in the device’s built-in app preferences so they can be restored next time. They are not sent or shared.',
+  },
+  {
+    title: 'Permissions',
+    body: 'MotivaNest does not request access to your contacts, location, photos, microphone, camera, or other device features.',
+  },
+  {
+    title: 'Advertising and outside services',
+    body: 'There are no advertisements, analytics, tracking tools, social sign-in, or third-party content services in MotivaNest.',
+  },
+  {
+    title: 'Sharing',
+    body: 'Your use of the app, searches, favorites, and ratings are not sent or shared with us or anyone else.',
   },
   {
     title: 'Changes to this policy',
